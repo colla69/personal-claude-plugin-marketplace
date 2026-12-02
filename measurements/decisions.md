@@ -462,7 +462,7 @@ Decided on 2026-12-02, after issue #80.
 
 | # | Decision | Why | Now |
 |---|---|---|---|
-| D109 | The base plugin has no guard. Docking still chooses a check command, writes it in the project's `CLAUDE.md` for the `test-runner` agent, and removes `STEWARD_CHECK` and `STEWARD_CHECK_PATHS` from the project's settings | On a docked project, the guard ran the whole test suite at the end of every turn, in every parallel session, and drove the machine's load to about 20. It overrode a skill that asked for only the tests that cover the change, and repeated what CI already runs on every pull request. Nothing measured showed it ever caught a break CI would have missed | Holds, in the base plugin's hooks, `dock.md` and `test-runner`; supersedes D67's hook and D79 |
+| D109 | The base plugin has no guard. Docking still chooses a check command, writes it in the project's `CLAUDE.md` for the `test-runner` agent. Docking and the refresh move an old `STEWARD_CHECK` into `CLAUDE.md`, then remove it and `STEWARD_CHECK_PATHS` from the project's settings | On a docked project, the guard ran the whole test suite at the end of every turn, in every parallel session, and drove the machine's load to about 20. It overrode a skill that asked for only the tests that cover the change, and repeated what CI already runs on every pull request. Nothing measured showed it ever caught a break CI would have missed | Holds, in the base plugin's hooks, `dock.md` and `test-runner`; supersedes D67's hook and D79 |
 
 ## Still open
 
