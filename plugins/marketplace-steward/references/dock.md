@@ -264,8 +264,8 @@ current, or when the base plugin's index says the setup needs an update:
 5. Compare the catalog with `STEWARD_DOCKED_WITH` in the project's settings. Weigh each
    plugin that is missing from it by its signal in `catalog.md`, as step 3 does, and
    offer the ones that fit in one question. Install the ones the user ticks, as items 5
-   and 6 of step 5 say. Move the old check keys and remove the dead keys, as items 2 and 3
-   of step 5 say, and offer each dead key's successor the same way. Without
+   and 6 of step 5 say. Move the old check keys and remove the dead keys, as items 2
+   and 3 of step 5 say, and offer each dead key's successor the same way. Without
    `STEWARD_DOCKED_WITH`, the project was docked before it was recorded: weigh every
    plugin that isn't enabled.
 6. Write `STEWARD_DOCKED_WITH` again, as item 4 of step 5 says.
