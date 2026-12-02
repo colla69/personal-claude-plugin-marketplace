@@ -6,7 +6,7 @@ in every project it docks. It is in use in the projects listed in the marketplac
 
 | | |
 |---|---|
-| Hooks | The standards index, the build-and-test guard and the corrections collector |
+| Hooks | The standards index and the corrections collector |
 | Agents | `test-runner`, which runs a check and reports only what failed; `reviewer`, which reviews work when asked. Both read-only |
 | Layer | None: it is part of the marketplace itself |
 | Builds on | `language-simple-natural-language` |
@@ -21,9 +21,6 @@ It needs Node 18 or later on the machine.
   enabled here no longer exists, or when the project was docked before this record
   existed. The session then offers the steward's refresh, at every start until it runs. Only a
   project whose own settings enable the base gets the notice.
-- **The guard.** When Claude is about to stop and a file changed, it runs the project's
-  check command. A failure keeps Claude working; after three failures in a row it lets
-  Claude stop and says so.
 - **The collector.** In the background, it notes corrections people make and files
   them, at a later session start, as one issue for the curators. It files with `gh`.
 
@@ -31,10 +28,6 @@ It needs Node 18 or later on the machine.
 
 Under `env` in the project's `.claude/settings.json`:
 
-- `STEWARD_CHECK`: the command the guard runs. The steward writes it from the project's
-  CI. Without it, the guard does nothing.
-- `STEWARD_CHECK_PATHS`: comma-separated globs; the guard then runs only when a file in
-  them changed.
 - `STEWARD_DOCKED_WITH`: the standards the steward weighed at the last docking or
   refresh, separated by commas. The steward writes it; the index compares it with the
   marketplace.
@@ -42,7 +35,7 @@ Under `env` in the project's `.claude/settings.json`:
   settings.
 
 ```json
-{ "env": { "STEWARD_CHECK": "npm run build", "STEWARD_CHECK_PATHS": "web/**,infra/**" } }
+{ "env": { "STEWARD_COLLECT": "off" } }
 ```
 
 The collector writes placeholders for names and secrets it notices, but it is a model,

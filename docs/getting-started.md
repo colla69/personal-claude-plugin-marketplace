@@ -34,8 +34,6 @@ You work as before. In every session of a docked project:
 
 - **The index** lists every standard, so Claude can say when one exists for the task in
   front of it, even if the project doesn't have it yet.
-- **The guard** runs the project's check command before Claude stops, if a file
-  changed. A failure keeps Claude working.
 - **The collector** notes when you correct Claude, and files the corrections as an
   issue on this repo at the next session start. It needs `gh` signed in. It sends the
   conversation text to Haiku, and the issues are public, like this repo.

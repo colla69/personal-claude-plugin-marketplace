@@ -30,6 +30,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [A guard that sees every change: D79](#a-guard-that-sees-every-change-d79)
 - [Keep what works: D83 to D93](#keep-what-works-d83-to-d93)
 - [Docked projects named: D94](#docked-projects-named-d94)
+- [The guard removed: D109](#the-guard-removed-d109)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -249,7 +250,7 @@ centralize ways of working between teams." The rebuild shipped as one pull reque
 | D64 | A way of working is a standard, and a standard is a skill: a way to annotate code, a template, a quality standard for prose, emails or presentations. A quirk lives in the project's `CLAUDE.md`. A team whose projects share a quirk gets a `team-<name>` plugin, in the marketplace only as a last resort. One marketplace | "Every organization or team has its quirks, we want to account for that." A team plugin costs a description in every session of every project that enables it, so it has to earn it | Holds, in `place-knowledge.md`, the catalog's Layers and `check-catalog.mjs` |
 | D65 | Settings and hooks are allowed where they fit | "We want to always work smart, not necessarily cheap. We still want high quality while keeping the waste to a minimum." A hook does what a skill can only ask for | Holds, in `marketplace-base`; supersedes D35 |
 | D66 | The model follows the kind of work, and ships centrally: Opus plans, Sonnet does, Haiku fetches and runs. Docking sets `"model": "opusplan"`, which plans on Opus in plan mode and works on Sonnet. A person can override it | "Complex work is not the standard, so I would like to find balance between models. Some things may even be made using Haiku" | Holds, in `settings-template.json` and each agent's frontmatter; supersedes D46 |
-| D67 | In development, the one imperative is that the build and the tests stay green, kept by a hook. A review runs only when someone asks, on Opus. Other kinds of work get no automatic review | "For some different kind of work automatic review is not really necessary, as a human will do that anyway, so those would be wasted tokens" | Holds, in the base plugin's guard and `reviewer` |
+| D67 | In development, the one imperative is that the build and the tests stay green, kept by a hook. A review runs only when someone asks, on Opus. Other kinds of work get no automatic review | "For some different kind of work automatic review is not really necessary, as a human will do that anyway, so those would be wasted tokens" | The hook is superseded by D109; the review on request holds, in the base plugin's `reviewer` |
 | D68 | The corrections a person makes are collected in the background, at the end of every session, and filed as one issue on the marketplace. The collector reads only the conversation, never a tool's output, and runs on Haiku. A session that ended without its hook is caught up at the next session start. What the curators do with them comes later | "Every session writes back a list of them as a GitHub issue in the background." Only the conversation, because a tool's output can hold secrets nobody typed. A session-end hook gets about a second and a half, so it only starts the work | Holds, in the base plugin's `collect.mjs`, except that the trigger is **superseded** by D77 |
 | D69 | One base plugin, `marketplace-base`, installed in every docked project, carries the hooks and two read-only helpers: a `test-runner` on Haiku and a `reviewer` on Opus | "Ok, we use plugins." A plugin's hooks run only where it is enabled, and update with it | Holds |
 | D70 | The steward is a companion for beginners and advanced users alike: one small skill that docks, and a `guide` agent on Sonnet that answers. A compact index of every standard reaches every session at its start, so the right standard comes up when someone just types. Docking reads a project with the built-in Explore agent | "People are lazy. They just blurt into the editor." The index costs about 800 tokens a session; the guide runs in its own context | Holds, in the steward and the base plugin's `index.mjs` |
@@ -282,7 +283,7 @@ Decided on 2026-10-26, after the first trial of the guard on a real project.
 
 | # | Decision | Why | Now |
 |---|---|---|---|
-| D79 | The guard finds a change by comparing the files git lists with how they stood at the session's start, and also by the tools' own marks. A project may limit it to paths with `STEWARD_CHECK_PATHS`, and docking writes them when the command covers only part of the project | In the trial, every edit went through the shell, and the guard, which saw only the edit tools, ran nothing. On the same project, a docking run chose no check command, because a full build after every edit would also run for edits to documents and data | Holds, in `guard.mjs`, `dock.md` and the base plugin's README; refines D67 |
+| D79 | The guard finds a change by comparing the files git lists with how they stood at the session's start, and also by the tools' own marks. A project may limit it to paths with `STEWARD_CHECK_PATHS`, and docking writes them when the command covers only part of the project | In the trial, every edit went through the shell, and the guard, which saw only the edit tools, ran nothing. On the same project, a docking run chose no check command, because a full build after every edit would also run for edits to documents and data | Superseded by D109: the guard is removed |
 
 ## Settings that stay current: D80
 
@@ -454,6 +455,14 @@ to date, "notify that an update is necessary".
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D108 | Docking and the refresh write `STEWARD_DOCKED_WITH` under `env` in the project's settings: every standard in the catalog at that time, chosen or not. The base's index compares it with the catalog at session start and adds one line when a standard is new since, when a plugin enabled here no longer exists, or when the record is missing. The line asks the session to tell the user and offer the steward's refresh, which now weighs the new standards by their signals and offers the successors of dead keys. The base edits nothing | Claude Code updates each plugin's content by itself, but never the project's choice of plugins: when `llm-cost` moved out of `craft-shipping` (D107), nothing told a project that calls a model API. Choosing a plugin means reading the repo against its signal, which is too slow for a hook in every session and is a change the user should see first. A standard the user turned down stays in the record, so it is not offered again. Until a refresh runs, the line comes back at every session start, on purpose: every project docked before this has no record, and that is how it learns Tried on three made-up projects: no record, behind, current; the hook took 80 ms. The steward's description gained "refresh the setup"; its trigger prompts passed 23 of 23 | Holds, in `index.mjs`, `dock.md` and the steward |
+
+## The guard removed: D109
+
+Decided on 2026-12-02, after issue #80.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D109 | The base plugin has no guard. Docking still chooses a check command, writes it in the project's `CLAUDE.md` for the `test-runner` agent, and removes `STEWARD_CHECK` and `STEWARD_CHECK_PATHS` from the project's settings | On a docked project, the guard ran the whole test suite at the end of every turn, in every parallel session, and drove the machine's load to about 20. It overrode a skill that asked for only the tests that cover the change, and repeated what CI already runs on every pull request. Nothing measured showed it ever caught a break CI would have missed | Holds, in the base plugin's hooks, `dock.md` and `test-runner`; supersedes D67's hook and D79 |
 
 ## Still open
 

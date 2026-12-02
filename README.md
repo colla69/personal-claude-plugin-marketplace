@@ -29,7 +29,7 @@ never touches git, so branch first.
 | `tools-vue` | Vue 3 Composition API conventions |
 | `tools-appkit` | AppKit conventions for macOS apps |
 | `marketplace-steward` | Docks a project and answers questions about the standards |
-| `marketplace-base` | Runs in every docked project: an index of the standards, a build-and-test guard, and a collector for corrections |
+| `marketplace-base` | Runs in every docked project: an index of the standards and a collector for corrections |
 | `marketplace-curator` | Turns a lesson into a measured change, for the people who maintain this repo |
 
 ## Every rule is measured

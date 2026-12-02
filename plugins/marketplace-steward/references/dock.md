@@ -62,10 +62,8 @@ Decide, from what step 2 found:
 - **The check command.** In a project with code, the one command that proves the build
   and the tests pass, such as `npm run build && npm test`. Take it from CI; with no CI,
   from the command the project's own documents name for checking its work. Step 7 runs
-  it once. Choose none when it can't run here, and say so in the report: a wrong command
-  blocks every turn that edits a file. Decide too which paths it covers, as step 5 says.
-  A project where the command covers only part of the work, such as a built site beside
-  data and documents, gets the paths, so edits outside them cost no check.
+  it once. Choose none when it can't run here, and say so in the report: a session
+  that runs a wrong command chases a failure nobody caused.
 - **The files to write**, and roughly what goes in each.
 
 Nothing else is shown before the work. The decisions go into the report.
@@ -88,7 +86,8 @@ of its own gets a short `CLAUDE.md` and nothing beside it.
 A file the project already has is edited, not replaced: add what is missing, and leave
 every line the project wrote. Step 6 decides what of it goes.
 
-When step 3 chose a check command, add one line under the Commands table: a long check
+When step 3 chose a check command, put it in the Commands table, and add one line under
+the table: a long check
 runs through the `marketplace-base:test-runner` agent, which runs it on Haiku and
 reports only what failed, so the output stays out of the session.
 
@@ -102,13 +101,9 @@ reports only what failed, so the output stays out of the session.
    180000: a session compacts when its context reaches 180k tokens, not at the model's
    limit. When the file already names a `model`, an `effortLevel` or an
    `autoCompactWindow`, keep the project's, and say so in the report.
-2. **Write the check command**, when step 3 chose one, as `"STEWARD_CHECK"` under `env`
-   in the same file. The base plugin's guard reads it. When part of the project is not
-   covered by the command, such as `jobs/` or `CV/` beside a built `frontend/`, also
-   write `"STEWARD_CHECK_PATHS"`: the globs of what the command covers, relative to the
-   project's root and separated by commas, such as `frontend/**,infra/**`. The guard
-   then runs only when a file in those paths changed. Leave it out when the command
-   covers the whole project.
+2. **Remove `STEWARD_CHECK` and `STEWARD_CHECK_PATHS`** from `env` in the same file,
+   and say so in the report. An earlier steward wrote them for a guard that no longer
+   exists; the check command now lives in `CLAUDE.md`, as step 4 says.
 3. **Remove the dead keys**, by the rule in "Renamed and removed" in `catalog.md`, and
    report every plugin at user scope that "Scope" there doesn't allow.
 4. **Record what was weighed**, as `"STEWARD_DOCKED_WITH"` under `env` in the same
@@ -173,7 +168,7 @@ Do not declare success without checking:
 4. **The budget holds.** Every `CLAUDE.md` you wrote or edited is within the limits in
    `context-files.md`.
 5. **The check command runs.** Run it once. When it fails before you changed anything,
-   remove it from `env` and report it: the guard would send every turn back to fix a
+   remove it from `CLAUDE.md` and report it: a session that runs it would chase a
    failure nobody caused.
 6. **Updates arrive.** When `~/.claude/settings.json` sets `autoUpdate` to `false` for
    the marketplace, say so in the report: the project then stays on today's standards
@@ -269,9 +264,10 @@ current, or when the base plugin's index says the setup needs an update:
 5. Compare the catalog with `STEWARD_DOCKED_WITH` in the project's settings. Weigh each
    plugin that is missing from it by its signal in `catalog.md`, as step 3 does, and
    offer the ones that fit in one question. Install the ones the user ticks, as items 5
-   and 6 of step 5 say. Remove the dead keys, as item 3 of step 5 says, and offer each
-   one's successor the same way. Without `STEWARD_DOCKED_WITH`, the project was docked
-   before it was recorded: weigh every plugin that isn't enabled.
+   and 6 of step 5 say. Remove the old check keys and the dead keys, as items 2 and 3
+   of step 5 say, and offer each dead key's successor the same way. Without
+   `STEWARD_DOCKED_WITH`, the project was docked before it was recorded: weigh every
+   plugin that isn't enabled.
 6. Write `STEWARD_DOCKED_WITH` again, as item 4 of step 5 says.
 7. Run item 7 of step 5, the working agreement. It is not a key in the settings, so
    the table doesn't hold it, and it follows the same rule as in a dock: no question.
