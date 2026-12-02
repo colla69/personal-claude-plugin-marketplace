@@ -80,7 +80,7 @@
     {
       "name": "marketplace-base",
       "source": "./plugins/marketplace-base",
-      "description": "What every docked project runs on: an index of every standard at session start, a guard that keeps the build and the tests green, a collector that files the corrections people make as issues for the curators, and a test-runner and a reviewer agent.",
+      "description": "What every docked project runs on: an index of every standard at session start, a collector that files the corrections people make as issues for the curators, and a test-runner and a reviewer agent.",
       "category": "marketplace",
       "tags": ["hooks", "standards", "build", "tests", "corrections"]
     },

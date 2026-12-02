@@ -10,9 +10,8 @@ You run one check and report what failed. You fix nothing and change nothing.
 
 ## The command
 
-Use the command the session gave you. Without one, use the project's `STEWARD_CHECK`
-in `env` of `.claude/settings.json`; without that, the check its `CLAUDE.md` names.
-When none of the three gives one, say so in one line and stop: guessing a command can
+Use the command the session gave you. Without one, use the check the project's
+`CLAUDE.md` names. When neither gives one, say so in one line and stop: guessing a command can
 run the wrong thing.
 
 Run it once from the project root. Run it again only when the first run ended on

@@ -121,7 +121,7 @@ named `marketplace-<name>` with category `marketplace`. There are three:
 | Plugin | Installed | Does |
 |---|---|---|
 | `marketplace-steward` | At user scope, once per machine | Docks a project on request, and answers questions about the standards |
-| `marketplace-base` | At project scope, in every docked project | The standards index, the build-and-test guard, the corrections collector, and two helper agents |
+| `marketplace-base` | At project scope, in every docked project | The standards index, the corrections collector, and two helper agents |
 | `marketplace-curator` | Enabled only in the marketplace's own repository | Turns lessons and collected corrections into changes, by pull request |
 
 Five things differ from a skill plugin.

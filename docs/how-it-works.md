@@ -15,8 +15,8 @@ two standards apply, the more specific one wins.
 - **The steward** (`marketplace-steward`) docks a project when someone asks, and answers
   questions about the standards. Each person installs it once, at user scope.
 - **The base** (`marketplace-base`) runs in every docked project. It holds the index of
-  standards, the build-and-test guard, the collector for corrections, and two agents:
-  a test runner and a reviewer.
+  standards, the collector for corrections, and two agents: a test runner and a
+  reviewer.
 - **The curator** (`marketplace-curator`) runs only in this repo. It turns a lesson or
   a collected correction into a change on a pull request, and a person merges it.
 
