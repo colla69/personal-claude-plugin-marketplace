@@ -87,9 +87,8 @@ A file the project already has is edited, not replaced: add what is missing, and
 every line the project wrote. Step 6 decides what of it goes.
 
 When step 3 chose a check command, put it in the Commands table, and add one line under
-the table: a long check
-runs through the `marketplace-base:test-runner` agent, which runs it on Haiku and
-reports only what failed, so the output stays out of the session.
+the table: a long check runs through the `marketplace-base:test-runner` agent, which
+runs it on Haiku and reports only what failed, so the output stays out of the session.
 
 ## 5. Install
 
@@ -101,9 +100,10 @@ reports only what failed, so the output stays out of the session.
    180000: a session compacts when its context reaches 180k tokens, not at the model's
    limit. When the file already names a `model`, an `effortLevel` or an
    `autoCompactWindow`, keep the project's, and say so in the report.
-2. **Remove `STEWARD_CHECK` and `STEWARD_CHECK_PATHS`** from `env` in the same file,
-   and say so in the report. An earlier steward wrote them for a guard that no longer
-   exists; the check command now lives in `CLAUDE.md`, as step 4 says.
+2. **Move an old `STEWARD_CHECK` into `CLAUDE.md`.** An earlier steward wrote it, and
+   `STEWARD_CHECK_PATHS`, under `env` for a guard that no longer exists. When the
+   Commands table in `CLAUDE.md` doesn't list its command yet, add it there, as step 4
+   says. Then remove both keys from `env`, and say so in the report.
 3. **Remove the dead keys**, by the rule in "Renamed and removed" in `catalog.md`, and
    report every plugin at user scope that "Scope" there doesn't allow.
 4. **Record what was weighed**, as `"STEWARD_DOCKED_WITH"` under `env` in the same
@@ -264,7 +264,7 @@ current, or when the base plugin's index says the setup needs an update:
 5. Compare the catalog with `STEWARD_DOCKED_WITH` in the project's settings. Weigh each
    plugin that is missing from it by its signal in `catalog.md`, as step 3 does, and
    offer the ones that fit in one question. Install the ones the user ticks, as items 5
-   and 6 of step 5 say. Remove the old check keys and the dead keys, as items 2 and 3
+   and 6 of step 5 say. Move the old check keys and remove the dead keys, as items 2 and 3
    of step 5 say, and offer each dead key's successor the same way. Without
    `STEWARD_DOCKED_WITH`, the project was docked before it was recorded: weigh every
    plugin that isn't enabled.
