@@ -1,0 +1,3 @@
+#1 Add a due date to tasks. Change `createTask` in `src/task.js` to take an optional `dueDate`, an ISO date string such as "2026-12-20", stored as given; `null` when absent. Test: add `test/task.test.js` that checks both cases; `npm test` passes. Done when both tests pass.
+#2 Show the due date in the list. In `src/list.js`, after the title, render ` (due 2026-12-20)` when `dueDate` is set, nothing otherwise. Test: two cases in `test/list.test.js`. Done when `npm test` passes. Blocked by #1.
+#3 Rename the button. In `src/list.js`, change the label "Add" to "New task". Test: assert the label in `test/list.test.js`. Done when `npm test` passes.

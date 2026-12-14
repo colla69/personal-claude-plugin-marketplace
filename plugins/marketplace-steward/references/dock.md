@@ -271,5 +271,9 @@ current, or when the base plugin's index says the setup needs an update:
 6. Write `STEWARD_DOCKED_WITH` again, as item 4 of step 5 says.
 7. Run item 7 of step 5, the working agreement. It is not a key in the settings, so
    the table doesn't hold it, and it follows the same rule as in a dock: no question.
-8. Report the table, the plugins installed and removed, and what was written. Then run
-   step 7, items 8 and 9.
+8. Update the plugins. Run `claude plugin marketplace update`, then
+   `claude plugin update <name>@<marketplace> --scope project` for each toolkit plugin
+   the project enables. Don't ask the user to run them: they are the refresh. An
+   update is active from the next session, so say that in the report.
+9. Report the table, the plugins installed, removed and updated, and what was written.
+   Then run step 7, items 8 and 9.

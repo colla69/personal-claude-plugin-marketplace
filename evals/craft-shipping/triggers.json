@@ -96,5 +96,29 @@
       "explain what rsync --delete does",
       "youre on the live system, how is everything running? any problems, bugs?"
     ]
+  },
+  "agent-issues": {
+    "fire": [
+      "File these as issues for the agents: add CSV export, add a dark mode toggle, fix the login redirect.",
+      "split this plan into agent tasks so the background workers can pick them up",
+      "Turn this feature list into GitHub issues that Claude Code can work on without me.",
+      "we run a queue of AI coding agents on our repo. write tickets for the three changes below so they can do them alone:\n- add pagination to /orders\n- show the order count in the header\n- rename 'Checkout' to 'Pay now'",
+      "Make issues out of these notes for the coding agent. it can't ask me anything while it works.",
+      "Write the tickets for the agent workers: due dates on tasks, then show them in the list.",
+      "can you break this spec into issues our autonomous agents can take one by one?",
+      "File the refactor plan as issues and label them so the bots start on them.",
+      "I want the background agents to do the rest of the migration. Create the issues for it."
+    ],
+    "quiet": [
+      "Add a due date field to the task model.",
+      "Write a handoff for the developer taking over this app.",
+      "Is my app ready to launch?",
+      "Fix the failing test in the checkout module.",
+      "Summarize the open issues in this repo for me.",
+      "Close issue #12, it's done.",
+      "Write a bug report for the crash I just saw, for the maintainers of this library.",
+      "Review this PR before I merge it.",
+      "What does the agent-ready label mean in this repo?"
+    ]
   }
 }

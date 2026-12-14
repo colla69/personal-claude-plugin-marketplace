@@ -12,6 +12,7 @@ allowed-tools:
   - Bash(claude plugin marketplace list --json)
   - Bash(claude plugin marketplace update)
   - Bash(claude plugin install * --scope project)
+  - Bash(claude plugin update * --scope project)
   - Bash(claude plugin details *)
   - Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/measure-setup.mjs)
   - Bash(gh issue create *)

@@ -31,6 +31,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [Keep what works: D83 to D93](#keep-what-works-d83-to-d93)
 - [Docked projects named: D94](#docked-projects-named-d94)
 - [The guard removed: D109](#the-guard-removed-d109)
+- [Decisions, agent issues and plugin updates: D110](#decisions-agent-issues-and-plugin-updates-d110)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -463,6 +464,14 @@ Decided on 2026-12-02, after issue #80.
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D109 | The base plugin has no guard. Docking still chooses a check command, writes it in the project's `CLAUDE.md` for the `test-runner` agent. Docking and the refresh move an old `STEWARD_CHECK` into `CLAUDE.md`, then remove it and `STEWARD_CHECK_PATHS` from the project's settings | On a docked project, the guard ran the whole test suite at the end of every turn, in every parallel session, and drove the machine's load to about 20. It overrode a skill that asked for only the tests that cover the change, and repeated what CI already runs on every pull request. Nothing measured showed it ever caught a break CI would have missed | Holds, in the base plugin's hooks, `dock.md` and `test-runner`; supersedes D67's hook and D79 |
+
+## Decisions, agent issues and plugin updates: D110
+
+Decided on 2026-12-14, after issues #69, #76 to #79 and #82 to #86.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D110 | `work-discipline` asks for a decision the user takes to be written where the project records its decisions. A new `agent-issues` skill in `craft-shipping` asks an issue for an agent to decide every open choice, and to ask the user only about theirs. The steward's refresh updates the project's plugins itself, at project scope. Plain wording in replies is not added. The other corrections are declined | Measured: a decision written 5 vs 0; open choices decided 5 vs 3. The rules to block only on a real dependency (3 vs 5) and to link before labelling (0 vs 0, a faulty grader, baselines already labelled last) were cut. Plain replies: terms explained 0 vs 2, so no rule. The plugin update is a procedure step, not measured: a user on a remote connection can't run the update. #78 asked to update the product's own copies instead of the project's; declined, since the project enables its project-scope copies. The rest are one project's habits, a tool's behaviour or already covered | Holds, in `work-discipline`, `agent-issues` and `dock.md` |
 
 ## Still open
 
