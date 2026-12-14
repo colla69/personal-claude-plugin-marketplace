@@ -7,7 +7,7 @@ in use in the projects listed in the marketplace's
 
 | | |
 |---|---|
-| Skill | `steward`, the front door |
+| Skill | `marketplace-steward`, the front door. Not `steward`: Claude Code has a built-in `/steward` command |
 | Agent | `guide`, which answers questions about the standards and the setup. Read-only |
 | Script | `scripts/measure-setup.mjs`, which measures what a project's setup costs per session. It writes nothing |
 | Layer | None: it is part of the marketplace itself |

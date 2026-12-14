@@ -32,6 +32,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [Docked projects named: D94](#docked-projects-named-d94)
 - [The guard removed: D109](#the-guard-removed-d109)
 - [Decisions, agent issues and plugin updates: D110](#decisions-agent-issues-and-plugin-updates-d110)
+- [The steward's skill renamed: D111](#the-stewards-skill-renamed-d111)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -472,6 +473,15 @@ Decided on 2026-12-14, after issues #69, #76 to #79 and #82 to #86.
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D110 | `work-discipline` asks for a decision the user takes to be written where the project records its decisions. A new `agent-issues` skill in `craft-shipping` asks an issue for an agent to decide every open choice, and to ask the user only about theirs. The steward's refresh updates the project's plugins itself, at project scope. Plain wording in replies is not added. The other corrections are declined | Measured: a decision written 5 vs 0; open choices decided 5 vs 3. The rules to block only on a real dependency (3 vs 5) and to link before labelling (0 vs 0, a faulty grader, baselines already labelled last) were cut. Plain replies: terms explained 0 vs 2, so no rule. The plugin update is a procedure step, not measured: a user on a remote connection can't run the update. #78 asked to update the product's own copies instead of the project's; declined, since the project enables its project-scope copies. The rest are one project's habits, a tool's behaviour or already covered | Holds, in `work-discipline`, `agent-issues` and `dock.md` |
+
+## The steward's skill renamed: D111
+
+Decided on 2026-12-14: the skill named `steward` couldn't be used, because Claude Code
+has a built-in `/steward` command of its own.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D111 | The steward's skill is named `marketplace-steward`, like its plugin, instead of `steward` | Claude Code has a built-in `/steward`, which watches a pull request until it is merged. Typing `/steward` started the built-in command, and a request in words found two skills of that name, one of which says never to call it | Holds |
 
 ## Still open
 
