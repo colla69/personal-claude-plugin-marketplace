@@ -25,6 +25,15 @@ When a review comment asks you to build something, first search for what calls t
 code. If nothing does, say so and ask before you build it: unused code still has to be
 maintained.
 
+## Write a decision down
+
+When the user decides something that holds beyond this task, such as a rule for the
+product or a choice not to build something, write it into the place where the project
+records its decisions, such as a `decisions.md` or a design document, before you go on
+with the work. If the project has no such place, say so in your reply instead of making
+one. A decision that lives only in the conversation is lost when the conversation is
+summarized, and the user has to take it again.
+
 ## Unverified is not done
 
 **Never report work as done without running the checks the project itself uses.** Not

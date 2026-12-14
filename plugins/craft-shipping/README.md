@@ -2,11 +2,12 @@
 
 Before Claude judges whether an app is ready to ship, it asks what the app is ready for
 and what a failure would cost. It also covers handoffs to a developer, new projects in
-an empty folder, and replacing files on a live server with no deploy tool.
+an empty folder, replacing files on a live server with no deploy tool, and writing
+issues that an agent works on alone.
 
 | | |
 |---|---|
-| Skills | `readiness-review`, `developer-handoff`, `new-project`, `replace-live-files` |
+| Skills | `readiness-review`, `developer-handoff`, `new-project`, `replace-live-files`, `agent-issues` |
 | Layer | Craft |
 | Builds on | nothing |
 
@@ -15,6 +16,7 @@ an empty folder, and replacing files on a live server with no deploy tool.
 - "is my app ready to launch?", "can I ship this?", "write a handoff"
 - "start me an app that…", in a folder with no code
 - "put this on the server", "publish over SFTP", on a server with no deploy tool
+- "file these as issues for the agents", "split this into agent tasks"
 
 ## Leaves to others
 
@@ -36,4 +38,5 @@ claude plugin install craft-shipping@personal-claude-plugin-marketplace --scope 
 - [`skills/readiness-review/SKILL.md`](skills/readiness-review/SKILL.md),
   [`skills/developer-handoff/SKILL.md`](skills/developer-handoff/SKILL.md),
   [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md),
-  [`skills/replace-live-files/SKILL.md`](skills/replace-live-files/SKILL.md)
+  [`skills/replace-live-files/SKILL.md`](skills/replace-live-files/SKILL.md),
+  [`skills/agent-issues/SKILL.md`](skills/agent-issues/SKILL.md)

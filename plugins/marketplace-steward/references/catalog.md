@@ -21,7 +21,7 @@ pure cost. When in doubt, leave it out and mention it as optional.
 | Universal | `universal-work-discipline` | `work-discipline` skill | Any repo, with or without code. `craft-development` pulls it in; recommend it on its own where the work isn't code. |
 | Universal | `universal-llm-cost` | `llm-cost` skill | A repo that calls a language model API, whatever it is: an app, a script, a CLI tool. Strongest signal: an `anthropic`, `openai`, `@anthropic-ai/sdk`, `google-genai` or similar SDK in the dependencies, or a request to a model API's URL in the code. |
 | Craft | `craft-development` | `development-standards` skill | Any repo with code in it (see Code, below). |
-| Craft | `craft-shipping` | `readiness-review`, `developer-handoff`, `new-project`, `replace-live-files` skills | A repo with an app that people will use: a web app, an API, a mobile or desktop app. Also a folder with no code yet, where the user plans an app. Also a repo with an SFTP or FTP upload script, or SFTP or FTP login names in its env template. Not a library or a folder of documents. |
+| Craft | `craft-shipping` | `readiness-review`, `developer-handoff`, `new-project`, `replace-live-files`, `agent-issues` skills | A repo with an app that people will use: a web app, an API, a mobile or desktop app. Also a folder with no code yet, where the user plans an app. Also a repo with an SFTP or FTP upload script, or SFTP or FTP login names in its env template. Not a library or a folder of documents. Also any repo whose issues coding agents work on. |
 | Language | `language-simple-natural-language` | `simple-natural-language` skill | Every project, with or without code: every project has text a person reads. |
 | Language | `language-conventional-commits` | `conventional-commits` skill | Any repo with code in it, after the one question in "Commit messages", below. |
 | Framework & Tools | `tools-vue` | `vue-conventions` skill | `vue` in dependencies. Check the major version and note it: the plugin targets Vue 3 Composition API, so flag a mismatch if the project is on Options API or Vue 2. |
@@ -127,7 +127,7 @@ people on the project can choose it.
 
 Every plugin the steward installs goes in at project scope, in every job, and nowhere
 else: never user scope, and never local scope. Each `claude plugin install` it runs, and
-each `claude plugin update` of a project's plugin that someone asks for, carries
+each `claude plugin update` of a project's plugin it runs, carries
 `--scope project`. The report suggests no other scope.
 
 - **`install` defaults to user scope.** A line without `--scope project` installs the
