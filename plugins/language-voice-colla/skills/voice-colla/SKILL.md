@@ -110,7 +110,7 @@ colla:
 
 1. Write a first draft from the facts, in this voice. A missing fact gets a `[?]`.
 2. colla tells their truth about it: what they feel, why they did it, what is missing.
-3. Weave that truth into the draft, in the places where it belongs. Don't paste it as a
+3. Weave that truth into the draft, in the places where it belongs. Do not paste it as a
    block, and do not start over.
 4. Repeat 2 and 3 until colla says the text sounds like them.
 5. When colla corrects the voice in a way that holds beyond this text, report the
