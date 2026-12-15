@@ -26,6 +26,7 @@ never touches git, so branch first.
 | `craft-shipping` | Starting, judging and handing over an app, replacing files on a live server, and writing issues for agents |
 | `language-simple-natural-language` | Plain English, German and Italian that nobody can misread |
 | `language-conventional-commits` | Commit messages in the Conventional Commits format |
+| `language-voice-colla` | Articles and site texts in colla's voice, only when named |
 | `tools-vue` | Vue 3 Composition API conventions |
 | `tools-appkit` | AppKit conventions for macOS apps |
 | `marketplace-steward` | Docks a project and answers questions about the standards |
