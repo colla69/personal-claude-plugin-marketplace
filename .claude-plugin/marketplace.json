@@ -57,6 +57,13 @@
       "tags": ["conventional-commits", "commits", "git", "changelog"]
     },
     {
+      "name": "language-voice-colla",
+      "source": "./plugins/language-voice-colla",
+      "description": "Articles and site texts in colla's voice: short sentences, honest about failure, a dry verdict, a warm close, no recruiter words, a [?] for a missing fact. Runs only when named.",
+      "category": "language",
+      "tags": ["voice", "writing", "articles", "style"]
+    },
+    {
       "name": "tools-vue",
       "source": "./plugins/tools-vue",
       "description": "Vue 3 Composition API conventions for components, reactivity, composables, and templates.",

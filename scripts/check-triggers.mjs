@@ -65,7 +65,9 @@ const prompts = []
 const missing = []
 for (const plugin of tested) {
   const file = join(root, 'evals', plugin, 'triggers.json')
+  // A skill with disable-model-invocation loads only when named, so it has no trigger.
   const skills = readdirSync(join(root, 'plugins', plugin, 'skills'))
+    .filter((s) => !/^disable-model-invocation:\s*true\s*$/m.test(readFileSync(join(root, 'plugins', plugin, 'skills', s, 'SKILL.md'), 'utf8').split(/^---\s*$/m)[1] ?? ''))
   if (!existsSync(file)) { missing.push(...skills.map((s) => `${plugin}:${s}`)); continue }
   const spec = JSON.parse(readFileSync(file, 'utf8'))
   for (const skill of skills) {

@@ -48,7 +48,9 @@ A skill that never loads costs its description in every session and changes noth
 `evals/<plugin>/triggers.json` holds, per skill, prompts it must load on and nearby
 ones it must not. `node scripts/check-triggers.mjs` loads every skill at once, runs each
 prompt for one turn with only the Skill tool allowed, and fails on a miss or a wrong
-load. It costs about $49 a run, so you run it by hand, never in CI.
+load. It costs about $49 a run, so you run it by hand, never in CI. A skill with
+`disable-model-invocation: true` loads only when someone names it, so it has no
+triggers and the check skips it.
 
 ## Cost
 
