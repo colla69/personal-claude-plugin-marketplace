@@ -489,7 +489,7 @@ Decided on 2026-12-22, after issue #88.
 
 | # | Decision | Why | Now |
 |---|---|---|---|
-| D112 | `work-discipline` gets no rule to look for an answer in the project before asking the user, and none to update the documents that describe a behaviour in the change that alters it. The other corrections in #88 are declined | Measured, 5 runs each: the open issue found and fixed 5 vs 5; the document updated 5 vs 5, the skill loading in 1 of 5. The model already does both. Four corrections were about how one project's own workers and reviewer behave, which is the project's lane, not a skill; deciding open choices in an issue is already in `agent-issues` (D110). A git-log-style graph without a time scale is one task and one person's taste. Checking for an open pull request before calling an issue stuck is one project's queue. Blocking on a logical dependency repeats a rule D110 cut | Holds |
+| D112 | `work-discipline` gets no rule to look for an answer in the project before asking the user, and none to update the documents that describe a behaviour in the change that alters it. The other corrections in #88 are declined | Measured, 5 runs each: the open issue found and fixed 5 vs 5; the document updated 5 vs 5, the skill loading in 1 of 5. The model already does both. Four corrections were about how one project's own background agents and reviewer behave, which is the project's lane, not a skill; deciding open choices in an issue is already in `agent-issues` (D110). A git-log-style graph without a time scale is one task and one person's taste. Checking for an open pull request before calling an issue stuck is one project's queue. Blocking on a logical dependency falls under the blocking rules D110 measured and cut | Holds |
 
 ## Still open
 
