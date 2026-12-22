@@ -18,12 +18,23 @@ job, say so in your reply, even if you still do it the way asked. Code written b
 is code someone has to test and maintain, and only the person asking can decide it is
 worth that.
 
+Before you ask the user something, look for the answer where you can find it
+yourself: the files, the project's issues and pull requests, its history. Ask only
+what none of these answers. A question the project already answers costs the user a
+reply and stops the work until it comes.
+
 When you need answers before you can start, ask only the question that matters most,
 and wait for the answer. A list of questions tends to get half an answer.
 
 When a review comment asks you to build something, first search for what calls the
 code. If nothing does, say so and ask before you build it: unused code still has to be
 maintained.
+
+## Keep the documentation current
+
+When you change how something works, update in the same change every document that
+describes it, such as a README, a runbook or a page in `docs/`. A document that still
+describes the old behaviour misleads the next reader more than a missing one.
 
 ## Write a decision down
 
