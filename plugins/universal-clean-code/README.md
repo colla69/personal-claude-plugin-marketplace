@@ -18,7 +18,8 @@ measurement showed the model breaks without them.
 
 ## Leaves to others
 
-- **The style of the code around a small change**, which wins, except for comment noise.
+- **The style of the code around a small change**, which wins, except for the rules the
+  skill names as exceptions, such as comment noise.
 - How code gets changed, to `development-standards`; idioms, to the Language and
   Framework & Tools layers.
 
