@@ -34,6 +34,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [Decisions, agent issues and plugin updates: D110](#decisions-agent-issues-and-plugin-updates-d110)
 - [A voice that runs only when named: D111](#a-voice-that-runs-only-when-named-d111)
 - [Look-ups and docs not added: D112](#look-ups-and-docs-not-added-d112)
+- [A new feature in a file of its own: D113](#a-new-feature-in-a-file-of-its-own-d113)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -490,6 +491,14 @@ Decided on 2026-12-22, after issue #88.
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D112 | `work-discipline` gets no rule to look for an answer in the project before asking the user, and none to update the documents that describe a behaviour in the change that alters it. The other corrections in #88 are declined | Measured, 5 runs each: the open issue found and fixed 5 vs 5; the document updated 5 vs 5, the skill loading in 1 of 5. The model already does both. Four corrections were about how one project's own background agents and reviewer behave, which is the project's lane, not a skill; deciding open choices in an issue is already in `agent-issues` (D110). A git-log-style graph without a time scale is one task and one person's taste. Checking for an open pull request before calling an issue stuck is one project's queue. Blocking on a logical dependency falls under the blocking rules D110 measured and cut | Holds |
+
+## A new feature in a file of its own: D113
+
+Decided on 2026-12-31, after issue #94.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D113 | `clean-code` asks for a new feature, such as a command, a route or a settings section, to go in a file of its own instead of growing a file every feature changes, and for a list every feature must edit to become discovery or registration, without splitting one idea over several files. It overrides the style of the code around a small change. `agent-issues` gets no rule to flag two issues that change the same file. A file with one purpose, a function that does one thing and one test file per unit are not added | Two agents that grow one shared file at the same time stop on a merge conflict, so the rule decides how much work can run side by side. Measured, 5 runs: the feature in its own file 5 vs 0, against `main` 0.00 before and 1.00 after; a run by hand put the command in its own module and made the CLI load every module in a folder. Two issues on one file: 5 vs 1 without the plugin, but against `main` 1.00 before and after, since the existing rule to decide every open choice already makes the issues name the file. One reason to change was measured and cut in D100 | Holds, in `clean-code` |
 
 ## Still open
 

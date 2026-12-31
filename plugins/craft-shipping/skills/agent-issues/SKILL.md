@@ -15,12 +15,6 @@ looks like. Decide the technical choices yourself, such as a data format or wher
 value is stored. Ask the user only about the choices that are theirs, such as what a
 user sees or what a feature is for, and write the answer into the issue.
 
-## Two issues, one file
-
-When two issues change the same file, say so in both, and either order them or make
-splitting the file the first issue. Two agents that change one file at the same time
-stop on a merge conflict.
-
 ## Where this yields
 
 - **To the project's issue template and labels.** Fill the template; use its labels.
