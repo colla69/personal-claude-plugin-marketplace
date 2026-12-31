@@ -43,6 +43,12 @@ A rule the model already follows costs every session and changes nothing.
 - Where a value such as a model name or a URL is used in more than one file, define it
   once as a constant that every file imports. Don't copy the string into a new file,
   even when the files beside it do: a change made in one copy is missed in the others.
+- Put a new feature, such as a command, a route or a settings section, in a file of
+  its own. Don't grow a file that every feature changes, such as one that wires up all
+  the commands: two features built at the same time then change the same lines and
+  stop on a merge conflict. Where every feature must add a line to one list, replace
+  the list with discovery or registration. Don't split one idea over several files to
+  get there.
 
 ## Errors
 
@@ -91,7 +97,7 @@ When you change a file, leave its comments cleaner than you found them:
 ## Where this yields
 
 - **To the code around it**, for a small change, in style. Consistency within a file
-  beats correctness against this standard. The comment rules, the one-table rule and
-  the one-constant rule above are the exceptions.
+  beats correctness against this standard. The comment rules, the one-table rule, the
+  one-constant rule and the file-per-feature rule above are the exceptions.
 - **To the more specific layers** for what is specific to them: a language's idioms and
   a framework's conventions.
