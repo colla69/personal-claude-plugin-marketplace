@@ -35,6 +35,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [A voice that runs only when named: D111](#a-voice-that-runs-only-when-named-d111)
 - [Look-ups and docs not added: D112](#look-ups-and-docs-not-added-d112)
 - [A new feature in a file of its own: D113](#a-new-feature-in-a-file-of-its-own-d113)
+- [Pending steps not added: D114](#pending-steps-not-added-d114)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -499,6 +500,14 @@ Decided on 2026-12-31, after issue #94.
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D113 | `clean-code` asks for a new feature, such as a command, a route or a settings section, to go in a file of its own instead of growing a file every feature changes, and for a list every feature must edit to become discovery or registration, without splitting one idea over several files. It overrides the style of the code around a small change. `agent-issues` gets no rule to flag two issues that change the same file. A file with one purpose, a function that does one thing and one test file per unit are not added | Two agents that grow one shared file at the same time stop on a merge conflict, so the rule decides how much work can run side by side. Measured, 5 runs: the feature in its own file 5 vs 0, against `main` 0.00 before and 1.00 after; the grader checks only that the command's code left the shared file. That the shared file stops growing was seen in one run by hand, which put the command in its own module and made the CLI load every module in a folder. Two issues on one file: 5 vs 1 without the plugin, but against `main` 1.00 before and after, since the existing rule to decide every open choice already makes the issues name the file. One reason to change was measured and cut in D100 | Holds, in `clean-code` |
+
+## Pending steps not added: D114
+
+Decided on 2026-12-31, after issue #93.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D114 | `work-discipline` gets no rule to check that a step from an earlier note is still pending before asking the user to do it. The other corrections in #93 are declined | Measured, 5 runs: the done steps left out and the open one named 4 vs 3, against `main` 0.80 before and after, and the skill loaded in 0 of 5. The model already checks the files; where it failed, with the rule or without, it looked for a file the fixture lacked. Which session "this session" means was about one exchange. Closing a browser tab that held a login is how the browser tool behaves, not a standard. Which folder "the library" means is a fact about one machine, so it belongs in that user's own setup | Holds |
 
 ## Still open
 
