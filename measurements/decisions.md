@@ -34,6 +34,7 @@ the reason it was made is often the reason its replacement has the shape it has.
 - [Decisions, agent issues and plugin updates: D110](#decisions-agent-issues-and-plugin-updates-d110)
 - [A voice that runs only when named: D111](#a-voice-that-runs-only-when-named-d111)
 - [Look-ups and docs not added: D112](#look-ups-and-docs-not-added-d112)
+- [Pending steps not added: D114](#pending-steps-not-added-d114)
 - [Still open](#still-open)
 
 ## The author's statements
@@ -490,6 +491,14 @@ Decided on 2026-12-22, after issue #88.
 | # | Decision | Why | Now |
 |---|---|---|---|
 | D112 | `work-discipline` gets no rule to look for an answer in the project before asking the user, and none to update the documents that describe a behaviour in the change that alters it. The other corrections in #88 are declined | Measured, 5 runs each: the open issue found and fixed 5 vs 5; the document updated 5 vs 5, the skill loading in 1 of 5. The model already does both. Four corrections were about how one project's own background agents and reviewer behave, which is the project's lane, not a skill; deciding open choices in an issue is already in `agent-issues` (D110). A git-log-style graph without a time scale is one task and one person's taste. Checking for an open pull request before calling an issue stuck is one project's queue. Blocking on a logical dependency falls under the blocking rules D110 measured and cut | Holds |
+
+## Pending steps not added: D114
+
+Decided on 2026-12-31, after issue #93.
+
+| # | Decision | Why | Now |
+|---|---|---|---|
+| D114 | `work-discipline` gets no rule to check that a step from an earlier note is still pending before asking the user to do it. The other corrections in #93 are declined | Measured, 5 runs: the done steps left out and the open one named 4 vs 3, against `main` 0.80 before and after, and the skill loaded in 0 of 5. The model already checks the files; where it failed, with the rule or without, it looked for a file the fixture lacked. Which session "this session" means was about one exchange. Closing a browser tab that held a login is how the browser tool behaves, not a standard. Which folder "the library" means is a fact about one machine, so it belongs in that user's own setup | Holds |
 
 ## Still open
 
