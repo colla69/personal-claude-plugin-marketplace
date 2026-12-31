@@ -45,6 +45,9 @@ your judgement that it looks right: the checks this place actually relies on.
 - When the work cannot be verified — no checks, or an environment you cannot run —
   state that plainly in the report. Unverifiable work is not a failure; presenting it
   as verified is.
+- Before you tell the user that a step is still theirs to do, such as one an earlier
+  note lists, check whether it is done: look at the files or run a command. The user
+  may have done it without telling you, and a note doesn't change when they do.
 - When the task lists requirements, go through them one by one in your report and say
   how you checked each. A summary hides the one you missed.
 
